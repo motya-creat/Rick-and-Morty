@@ -18,6 +18,7 @@ async function initializeContent () {
         type: data.results[i].type,
         urlImg: data.results[i].image,
         gender: data.results[i].gender,
+        location: data.results[i].location.name
       })
     }
 
@@ -39,13 +40,19 @@ async function renderPerson() {
             <img src="${person.urlImg}" alt="${person.name}">
           </div>
           <div class="card-content">
-            <h1>${person.name}</h1>
-            <div class="status">
-              <div class="status-${person.status}"></div>
-              <p>${person.status}</p>
+            <div class="about">
+              <a href="#">${person.name}</a>
+              <div class="status">
+                <div class="status-${person.status}"></div>
+                <span>${person.status} - ${person.species}</span>
+              </div>
             </div>
+            <div class="location">
+              <p>Last know location:</p>
+              <p>${person.location}</p>
+            </div>
+            <p>Gender: ${person.gender}</p>
             <p>${person.type}</p>
-            <p>Пол: ${person.gender}</p>
           </div>
         </div>
         `

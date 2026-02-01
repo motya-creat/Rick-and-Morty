@@ -1,7 +1,7 @@
 @import url('./fonts/fonts.css');
 
 body {
-  background-color:	#97ce4c;
+  background-color: #414141;
   margin: 0;
   padding: 0;
 }
@@ -12,11 +12,15 @@ body {
   justify-content: center;
   height: 100px;
   width: 100%;
-  background-color: #414141;
+  background-color: rgb(54, 54, 54);
   font-family: 'schwifty';
   font-size: 50px;
   color: #fff;
-  
+  box-sizing: border-box;
+  /* box-shadow: 0 10px 15px 3px #97ce4c; */
+  -webkit-animation: glowing 1s ease-in-out infinite alternate;
+  -moz-animation: glowing 1s ease-in-out infinite alternate;
+  animation: glowing 1s ease-in-out infinite alternate;
 }
 .logo {
   font-family: 'schwifty';
@@ -33,27 +37,47 @@ body {
   flex-wrap: wrap;
   margin: 100px 0 0 0;
   width: 100%;
-  gap: 100px;
+  gap:10px 100px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
+
+.card-container p {
+  height: 10px;
+}
+
 .card {
-  height: 300px;
-  width: 550px;
-  background-color: rgb(206, 206, 206);
   display: flex;
+  height: 300px;
+  color: #fff;
+  width: 700px;
+  background-color: rgb(54, 54, 54);
   border-radius: 25px;
+  font-size: 20px;
 }
 
 .card-content {
   display: flex;
   flex-direction: column;
   align-items: start;
-  padding: 0 0 0 10px;
+  width: 52%;
+  height: 100%;
+  padding: 20px 20px;
 }
 
-.card-image {
+.about {
   display: flex;
-  width: 300px;
-  height: 300px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.location {
+  display: flex;
+  flex-direction: column;
+}
+.location p:first-child {
+  color: grey;
+  height: .1px;
+  font-size: 25px;
 }
 
 img {
@@ -85,4 +109,23 @@ img {
   width: 25px;
   border-radius: 50%;
   background-color: rgb(219, 1, 1);
+}
+
+a {
+  font-size: 35px;
+  text-decoration: none;
+  color: #fff;
+  transition: .2s ease-in-out;
+}
+a:hover {
+  color: #d48816;
+}
+
+@-webkit-keyframes glowing {
+  from {
+    box-shadow: 0 0 10px rgb(54, 54, 54), 0 0 20px #97ce4c, 0 0 30px #97ce4c, 0 0 40px #97ce4c, 0 0 50px #97ce4c, 0 0 60px #97ce4c, 0 0 70px #97ce4c;
+  }
+  to {
+    box-shadow: 0 0 20px rgb(54, 54, 54), 0 0 30px #97ce4c, 0 0 40px #97ce4c, 0 0 50px #97ce4c, 0 0 60px #97ce4c, 0 0 70px #97ce4c, 0 0 80px #97ce4c;
+  }
 }
